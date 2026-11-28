@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NearDo – To-dos that remind you at the right place</title>
+  <meta name="description" content="NearDo is a to-do list that reminds you when you are near the place where you can do the task. Add “Buy medicine”, pick the medical shop, and your phone alerts you when you pass by.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <meta property="og:title" content="NearDo – To-dos that remind you at the right place">
+  <meta property="og:description" content="Add what to do, pick the place, get reminded when you're nearby. Free for Android.">
+  <style>
+    :root {
+      --primary: #1F5FD1;
+      --primary-dark: #174BA8;
+      --primary-soft: #E8EFFC;
+      --ok: #16884A;
+      --ok-soft: #E7F6EE;
+      --text: #14171F;
+      --muted: #5F6675;
+      --border: #E3E6EC;
+      --surface: #F4F6F9;
+      --bg: #FFFFFF;
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #5B8CF0;
+        --primary-dark: #7AA2F5;
+        --primary-soft: #1B2740;
+        --ok: #2FB36A;
+        --ok-soft: #14301F;
+        --text: #EEF1F6;
+        --muted: #A3AAB8;
+        --border: #2A303C;
+        --surface: #171B23;
+        --bg: #0E1117;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header { border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: var(--text); text-decoration: none; }
+    .brand img { width: 32px; height: 32px; }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
+    .hero > * { min-width: 0; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 56px; gap: 40px; } }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--primary); background: var(--primary-soft); padding: 6px 12px; border-radius: 999px; }
+    h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: 1.08; letter-spacing: -.02em; margin: 18px 0 16px; }
+    .lead { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 24px; border-radius: 14px;
+      font-weight: 700; font-size: 17px; text-decoration: none;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 20px rgba(31,95,209,.28); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-ghost { color: var(--primary); border: 1.5px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--primary); }
+    .btn svg { width: 22px; height: 22px; flex: none; }
+    .release { font-size: 14px; color: var(--muted); margin-top: 14px; min-height: 1.5em; }
+
+    /* Phone mockup */
+    .phone {
+      width: min(320px, 82vw); aspect-ratio: 9 / 18.5; margin: 0 auto;
+      border-radius: 42px; padding: 12px; background: #11151C;
+      box-shadow: 0 30px 60px rgba(20,23,31,.25), inset 0 0 0 2px #2A2F3A;
+    }
+    .screen { position: relative; width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #E9EEF3; }
+    .map { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .notif {
+      position: absolute; top: 12px; left: 10px; right: 10px;
+      background: #fff; border-radius: 16px; padding: 10px 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.18); color: #14171F;
+      display: flex; gap: 10px; align-items: flex-start;
+      animation: drop 4.8s ease-in-out infinite;
+    }
+    .notif img { width: 26px; height: 26px; border-radius: 7px; flex: none; margin-top: 1px; }
+    .notif .app { font-size: 10px; color: #5F6675; display: block; }
+    .notif b { font-size: 13px; display: block; }
+    .notif span.body { font-size: 11.5px; color: #3D4350; display: block; }
+    @keyframes drop {
+      0%, 78% { transform: translateY(0); opacity: 1; }
+      86%, 90% { transform: translateY(-130%); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .sheet {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      background: #fff; border-radius: 20px 20px 0 0; padding: 10px 14px 12px;
+      box-shadow: 0 -4px 18px rgba(0,0,0,.14); color: #14171F;
+    }
+    .grab { width: 36px; height: 4px; border-radius: 2px; background: #D5D9E0; margin: 0 auto 8px; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; }
+    .sheet-head b { font-size: 15px; }
+    .sheet-head span { font-size: 11px; color: #5F6675; }
+    .task { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #EEF0F4; }
+    .box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid #B8BFCC; flex: none; }
+    .task .what { flex: 1; min-width: 0; }
+    .task b { font-size: 13px; display: block; }
+    .task span { font-size: 11px; color: #5F6675; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task.near span { color: #16884A; font-weight: 700; }
+    .tag { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 999px; background: #E8EFFC; color: #1F5FD1; flex: none; }
+    .tag.buy { background: #FFF2DE; color: #A35A00; }
+    .ring { animation: ring 2.4s ease-out infinite; transform-origin: 150px 250px; transform-box: view-box; }
+    @keyframes ring { 0% { opacity: .55; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.25); } }
+    @media (prefers-reduced-motion: reduce) { .notif, .ring { animation: none; } }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    section.alt { background: var(--surface); }
+    h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -.01em; line-height: 1.15; margin: 0 0 10px; }
+    .section-lead { color: var(--muted); font-size: 18px; margin: 0 0 36px; max-width: 40em; }
+
+    .problem { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { .problem { grid-template-columns: 1fr; } }
+    .card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    section.alt .card { border-color: transparent; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); }
+    .before h3 { color: var(--muted); }
+    .after { border-color: var(--primary) !important; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+    .icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; background: var(--primary-soft); color: var(--primary); }
+    .icon.green { background: var(--ok-soft); color: var(--ok); }
+    .icon svg { width: 22px; height: 22px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+    .step { position: relative; padding-top: 56px; }
+    .step::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; top: 18px; left: 24px;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--primary); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px;
+    }
+
+    .install { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    @media (max-width: 760px) { .install { grid-template-columns: 1fr; } }
+    ol.howto { margin: 0; padding: 0; list-style: none; counter-reset: i; }
+    ol.howto li { counter-increment: i; position: relative; padding: 0 0 18px 44px; }
+    ol.howto li::before {
+      content: counter(i); position: absolute; left: 0; top: 0;
+      width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--primary);
+      color: var(--primary); font-weight: 800; display: grid; place-items: center; font-size: 14px;
+    }
+    ol.howto b { display: block; }
+    ol.howto span { color: var(--muted); }
+    .note { font-size: 15px; color: var(--muted); background: var(--surface); border-radius: 14px; padding: 16px 18px; margin-top: 8px; }
+    section.alt .note { background: var(--bg); }
+
+    details { border-bottom: 1px solid var(--border); padding: 16px 0; }
+    summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--primary); font-size: 22px; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p, details ul { color: var(--muted); margin: 10px 0 0; }
+    details li { margin-bottom: 4px; }
+
+    .final { text-align: center; }
+    .final .cta { justify-content: center; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#"><img src="logo.svg" alt="">NearDo</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <span class="eyebrow">Location-based to-do list</span>
+        <h1>Remember the task when you're at the right place.</h1>
+        <p class="lead">Add “Buy medicine”, pick the medical shop, and NearDo alerts you when you come near it. No more remembering at home what you forgot to buy on the way.</p>
+        <div class="cta">
+          <a class="btn btn-primary js-download" href="https://github.com/freddy-daniel/neardo-site/releases/latest/download/NearDo.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            Download for Android
+          </a>
+          <a class="btn btn-ghost" href="#install">How to install</a>
+        </div>
+        <p class="release js-release">Free · No account needed</p>
+      </div>
+
+      <div class="phone" aria-label="NearDo showing a reminder: you are near Apollo Pharmacy, buy medicine" role="img">
+        <div class="screen">
+          <svg class="map" viewBox="0 0 300 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="300" height="600" fill="#E9EEF3"/>
+            <path d="M-20 140 L320 110 M-20 330 L320 360 M70 -20 L110 620 M230 -20 L200 620 M-20 470 L320 440" stroke="#fff" stroke-width="14"/>
+            <path d="M-20 210 L320 200 M160 -20 L170 620" stroke="#fff" stroke-width="7"/>
+            <rect x="120" y="380" width="55" height="40" rx="6" fill="#D7E9D7"/>
+            <rect x="15" y="350" width="40" height="70" rx="6" fill="#D7E9D7"/>
+            <circle cx="150" cy="250" r="78" fill="#1F5FD1" fill-opacity=".10" stroke="#1F5FD1" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 5"/>
+            <circle class="ring" cx="150" cy="250" r="60" fill="none" stroke="#16884A" stroke-width="3"/>
+            <g transform="translate(150 250)">
+              <path d="M0 -36c-11 0-20 8.7-20 19.5C-20 -2 0 16 0 16s20-18 20-32.5C20 -27.3 11 -36 0 -36z" transform="translate(0 -6)" fill="#1F5FD1" stroke="#fff" stroke-width="3"/>
+              <text y="-17" text-anchor="middle" font-size="16" font-family="sans-serif">💊</text>
+            </g>
+            <path d="M96 520 C 100 430, 110 360, 118 300" fill="none" stroke="#1F5FD1" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+            <circle cx="118" cy="300" r="14" fill="#1F5FD1" fill-opacity=".18"/>
+            <circle cx="118" cy="300" r="8" fill="#1F5FD1" stroke="#fff" stroke-width="3"/>
+          </svg>
+          <div class="notif">
+            <img src="logo.svg" alt="">
+            <div>
+              <span class="app">NearDo · now</span>
+              <b>🛒 Buy medicine</b>
+              <span class="body">You are near Apollo Pharmacy (within 300 m).</span>
+            </div>
+          </div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="sheet-head"><b>NearDo</b><span>3 pending</span></div>
+            <div class="task near">
+              <div class="box"></div>
+              <div class="what"><b>Buy medicine</b><span>Apollo Pharmacy · 120 m away</span></div>
+              <span class="tag buy">To buy</span>
+            </div>
+            <div class="task">
+              <div class="box"></div>
+              <div class="what"><b>Haircut</b><span>Style Salon · 1.8 km away</span></div>
+              <span class="tag">To do</span>
+            </div>
+            <div class="task">
+              <div class="box"></div>
+              <div class="what"><b>Return library book</b><span>City Library · 3.4 km away</span></div>
+              <span class="tag">To do</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="alt">
+      <div class="wrap">
+        <h2>The list is at home. The shop is on your way.</h2>
+        <p class="section-lead">Most to-do apps remind you at a time. But you can only buy medicine at a medical shop, and you're rarely looking at your list when you walk past one.</p>
+        <div class="problem">
+          <div class="card before">
+            <h3>Before</h3>
+            <p>You drive right past the pharmacy, get home, and only then remember the medicine. A time-based alarm went off hours ago, when you couldn't do anything about it.</p>
+          </div>
+          <div class="card after">
+            <h3>With NearDo</h3>
+            <p>Your phone buzzes as you come near the pharmacy: “Buy medicine — you are near Apollo Pharmacy.” You stop, buy it, tick it off.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>A simple list that knows where you are</h2>
+        <p class="section-lead">Quick to add, and quiet until it matters.</p>
+        <div class="features">
+          <div class="card">
+            <div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+            <h3>Reminders near the place</h3>
+            <p>Get an alert when you come within 150 m, 300 m, 500 m or 1 km of the place. Tap it to open the task.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+            <h3>More than one place</h3>
+            <p>Medicine is sold at several shops. Add each one, and NearDo reminds you at whichever you pass first.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+            <h3>Find the place on a map</h3>
+            <p>Search by name or address, tap a shop on the map, or move the map to the spot.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+            <h3>To do and to buy</h3>
+            <p>Sort your list into things to do and things to buy. Tasks without a place work like a normal to-do list.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9 16.5 19 6.5"/><path d="M3 20h18"/></svg></div>
+            <h3>Works when the app is closed</h3>
+            <p>Reminders keep working after you close NearDo, and use GPS, so they work without mobile data or Wi-Fi.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
+            <h3>Private by design</h3>
+            <p>Your tasks and your location stay on your phone. No account, no sign-up, no server tracking where you go.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="alt">
+      <div class="wrap">
+        <h2>Ready in three steps</h2>
+        <p class="section-lead">The app walks you through it the first time you open it.</p>
+        <div class="steps">
+          <div class="card step">
+            <h3>Add what to do or buy</h3>
+            <p>Like “Buy medicine” or “Haircut”.</p>
+          </div>
+          <div class="card step">
+            <h3>Pick the place</h3>
+            <p>The medical shop, the salon — any place on the map.</p>
+          </div>
+          <div class="card step">
+            <h3>Get reminded nearby</h3>
+            <p>When you come near the place, your phone alerts you. Even when the app is closed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap install">
+        <div>
+          <h2>Install on Android</h2>
+          <p class="section-lead">NearDo is downloaded directly from this site rather than the Play Store, so Android asks you to allow the install once.</p>
+          <a class="btn btn-primary js-download" href="https://github.com/freddy-daniel/neardo-site/releases/latest/download/NearDo.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            Download NearDo.apk
+          </a>
+          <p class="release js-release"></p>
+        </div>
+        <div>
+          <ol class="howto">
+            <li><b>Download the app</b><span>Open this page on your Android phone and tap Download.</span></li>
+            <li><b>Open the file</b><span>When the download finishes, tap the notification or find NearDo.apk in your Downloads.</span></li>
+            <li><b>Allow the install</b><span>If Android says installs from this source aren't allowed, tap Settings, turn on “Allow from this source”, and go back.</span></li>
+            <li><b>Allow location “All the time” and notifications</b><span>NearDo explains each permission before asking. Then follow <b style="display:inline">Keep NearDo running</b> so your phone doesn't stop reminders to save battery.</span></li>
+          </ol>
+          <p class="note">To update, download and install the newest version the same way. Your tasks stay on the phone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <details>
+          <summary>Is NearDo free?</summary>
+          <p>Yes. There's no account, subscription or in-app purchase.</p>
+        </details>
+        <details>
+          <summary>Is there an iPhone version?</summary>
+          <p>Not yet. NearDo is available for Android phones for now.</p>
+        </details>
+        <details>
+          <summary>Why does it need location “All the time”?</summary>
+          <p>To notice that you're near a shop while your phone is in your pocket and NearDo is closed. With “Only while using the app”, NearDo can remind you only while it's open on screen.</p>
+        </details>
+        <details>
+          <summary>Where does my location go?</summary>
+          <p>Nowhere. NearDo compares your location with your places on the phone itself. It doesn't upload your location or your tasks to any NearDo server.</p>
+        </details>
+        <details>
+          <summary>Why is there a “NearDo is watching your places” notification?</summary>
+          <p>While a task on your list has a place, Android needs that small notification to let NearDo keep checking your location in the background. It goes away by itself when no task has a place.</p>
+        </details>
+        <details>
+          <summary>Does it drain the battery?</summary>
+          <p>NearDo checks your location only every couple of minutes, and more often only when you're within about 3 km of one of your places. When no task has a place, it doesn't check at all.</p>
+        </details>
+        <details>
+          <summary>I didn't get a reminder. What should I check?</summary>
+          <ul>
+            <li>Location is set to “Allow all the time” and notifications are allowed for NearDo. The app shows a banner when something is missing.</li>
+            <li>Your phone's location (GPS) is on.</li>
+            <li>Battery saving isn't stopping NearDo. Open NearDo and follow <b>Keep NearDo running</b>. Phones from vivo, Xiaomi, Oppo, Realme, OnePlus, Samsung and Huawei have their own setting for this.</li>
+            <li>Don't force-stop NearDo from the app settings: that stops reminders until you open it again.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Will it keep reminding me while I'm at the shop?</summary>
+          <p>No. You get one alert when you walk into the area, and at most one per task per hour.</p>
+        </details>
+        <details>
+          <summary>Is NearDo available in Malayalam? / മലയാളത്തിൽ ലഭ്യമാണോ?</summary>
+          <p>Yes. NearDo asks for your language the first time you open it, and you can change it later with the Language button on the list. ആദ്യമായി തുറക്കുമ്പോൾ NearDo ഭാഷ ചോദിക്കും. പിന്നീട് ലിസ്റ്റിലെ ഭാഷ ബട്ടൺ വഴി മാറ്റാം.</p>
+        </details>
+        <details>
+          <summary>Why does Android warn me when installing?</summary>
+          <p>Android shows that message for any app that isn't installed from the Play Store. It's a one-time setting for the app you downloaded with, usually your browser.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <h2>Never walk past the shop again</h2>
+        <p class="section-lead" style="margin-left:auto;margin-right:auto">Free for Android. Takes a minute to set up.</p>
+        <div class="cta">
+          <a class="btn btn-primary js-download" href="https://github.com/freddy-daniel/neardo-site/releases/latest/download/NearDo.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            Download for Android
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> NearDo</span>
+      <a href="https://github.com/freddy-daniel/neardo-site/releases">All releases</a>
+    </div>
+  </footer>
+
+  <script>
+    // Show the latest version and size next to the download buttons.
+    (function () {
+      var repo = 'freddy-daniel/neardo-site';
+      document.getElementById('year').textContent = new Date().getFullYear();
+      fetch('https://api.github.com/repos/' + repo + '/releases/latest')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (release) {
+          if (!release) return;
+          var apk = (release.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+          if (!apk) return;
+          var size = (apk.size / 1048576).toFixed(0) + ' MB';
+          var date = new Date(release.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+          var text = 'Version ' + release.tag_name.replace(/^v/, '') + ' · ' + size + ' · ' + date;
+          document.querySelectorAll('.js-release').forEach(function (el) { el.textContent = text; });
+          document.querySelectorAll('.js-download').forEach(function (el) { el.href = apk.browser_download_url; });
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>
