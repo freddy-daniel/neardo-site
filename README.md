@@ -3,7 +3,7 @@
 Landing page and Android downloads for NearDo, a to-do list that reminds you when you are near the place where you can do the task.
 
 - Website, at two addresses with the same content:
-  - https://neardo-app.freddy-send.workers.dev (Cloudflare Workers static site, `neardo-app`)
+  - https://neardo-app.pages.dev (Cloudflare Pages, project `neardo-app`)
   - https://freddydaniel.me/neardo-site (GitHub Pages, from this repo's `main` branch; updates on every push)
 - Downloads: each version's `NearDo.apk` is attached to a [GitHub Release](../../releases). The site's download buttons always point to the latest release.
 
@@ -18,10 +18,11 @@ Landing page and Android downloads for NearDo, a to-do list that reminds you whe
 
 ## Updating the website
 
-GitHub Pages updates by itself when you push to `main`. Cloudflare doesn't: deploy after pushing, from this folder:
+GitHub Pages updates by itself when you push to `main`. Cloudflare Pages doesn't: deploy the site files after pushing.
 
 ```bash
-npx wrangler@4 deploy
+mkdir -p /tmp/neardo-site && cp index.html logo.svg /tmp/neardo-site/
+npx wrangler@4 pages deploy /tmp/neardo-site --project-name neardo-app --branch main
 ```
 
-`wrangler.jsonc` serves this folder; `.assetsignore` keeps `.git`, this README and the config files off the site. Run `npx wrangler@4 login` first if Wrangler says you're not logged in.
+Deploy only the site files (not the whole repo) so `.git` and this README stay off the site. Run `npx wrangler@4 login` first if Wrangler says you're not logged in.

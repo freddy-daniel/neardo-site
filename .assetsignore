@@ -1,9 +1,0 @@
-# Only index.html and logo.svg are served.
-.git
-.wrangler
-.DS_Store
-.nojekyll
-.assetsignore
-wrangler.jsonc
-README.md
-.gitignore
