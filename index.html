@@ -185,38 +185,82 @@
     footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 14px; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     footer a { color: var(--muted); }
+
+    /* Malayalam: taller letters, no tight tracking */
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Malayalam", "Malayalam Sangam MN", sans-serif; }
+    html[lang="ml"] h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.3; letter-spacing: 0; }
+    html[lang="ml"] h2 { line-height: 1.35; letter-spacing: 0; }
+    html[lang="ml"] .eyebrow { letter-spacing: 0; text-transform: none; }
+    html[lang="ml"] .lead { font-size: 18px; }
+    html[lang="ml"] .task span { white-space: normal; }
+
+    /* Language button and first-visit picker */
+    .nav-right { display: flex; align-items: center; gap: 22px; }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font: inherit; font-weight: 700; font-size: 14px; color: var(--primary);
+      background: var(--primary-soft); border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer;
+    }
+    .lang-btn svg { width: 16px; height: 16px; flex: none; }
+    .lang-picker {
+      position: fixed; inset: 0; z-index: 10; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(10, 13, 20, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    }
+    .lang-picker.open { display: flex; }
+    .lang-card {
+      width: min(380px, 100%); background: var(--bg); color: var(--text);
+      border-radius: 22px; padding: 28px 24px 22px; text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,.3);
+    }
+    .lang-card img { width: 52px; height: 52px; }
+    .lang-card h2 { font-size: 22px; margin: 14px 0 2px; letter-spacing: 0; }
+    .lang-card .ml-title { font-size: 19px; font-weight: 700; margin: 0 0 20px; line-height: 1.4; }
+    .lang-options { display: grid; gap: 12px; }
+    .lang-options button {
+      font: inherit; font-size: 19px; font-weight: 700; padding: 15px; border-radius: 14px; cursor: pointer;
+      background: var(--surface); color: var(--text); border: 2px solid var(--border);
+    }
+    .lang-options button:hover, .lang-options button:focus-visible { border-color: var(--primary); outline: none; }
+    .lang-card .hint { color: var(--muted); font-size: 14px; margin: 16px 0 0; line-height: 1.5; }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#"><img src="logo.svg" alt="">NearDo</a>
-      <nav class="nav-links" aria-label="Sections">
-        <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="#install">Install</a>
-        <a href="#faq">FAQ</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#features" data-i18n="navFeatures">Features</a>
+          <a href="#how" data-i18n="navHow">How it works</a>
+          <a href="#install" data-i18n="navInstall">Install</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
+        </nav>
+        <button class="lang-btn" type="button" id="lang-toggle" aria-label="Language / ഭാഷ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span id="lang-toggle-label">മലയാളം</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <div class="wrap hero">
       <div>
-        <span class="eyebrow">Location-based to-do list</span>
-        <h1>Remember the task when you're at the right place.</h1>
-        <p class="lead">Add “Buy medicine”, pick the medical shop, and NearDo alerts you when you come near it. No more remembering at home what you forgot to buy on the way.</p>
+        <span class="eyebrow" data-i18n="eyebrow">Location-based to-do list</span>
+        <h1 data-i18n="h1">Remember the task when you're at the right place.</h1>
+        <p class="lead" data-i18n="lead">Add “Buy medicine”, pick the medical shop, and NearDo alerts you when you come near it. No more remembering at home what you forgot to buy on the way.</p>
         <div class="cta">
           <a class="btn btn-primary js-download" href="https://github.com/freddy-daniel/neardo-site/releases/latest/download/NearDo.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
-            Download for Android
+            <span data-i18n="download">Download for Android</span>
           </a>
-          <a class="btn btn-ghost" href="#install">How to install</a>
+          <a class="btn btn-ghost" href="#install" data-i18n="howToInstall">How to install</a>
         </div>
-        <p class="release js-release">Free · No account needed</p>
+        <p class="release js-release" data-i18n="free">Free · No account needed</p>
       </div>
 
-      <div class="phone" aria-label="NearDo showing a reminder: you are near Apollo Pharmacy, buy medicine" role="img">
+      <div class="phone" role="img" data-i18n-aria="phoneAria" aria-label="NearDo showing a reminder: you are near Apollo Pharmacy, buy medicine">
         <div class="screen">
           <svg class="map" viewBox="0 0 300 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect width="300" height="600" fill="#E9EEF3"/>
@@ -237,28 +281,28 @@
           <div class="notif">
             <img src="logo.svg" alt="">
             <div>
-              <span class="app">NearDo · now</span>
-              <b>🛒 Buy medicine</b>
-              <span class="body">You are near Apollo Pharmacy (within 300 m).</span>
+              <span class="app" data-i18n="mockNow">NearDo · now</span>
+              <b data-i18n="mockNotifTitle">🛒 Buy medicine</b>
+              <span class="body" data-i18n="mockNotifBody">You are near Apollo Pharmacy (within 300 m).</span>
             </div>
           </div>
           <div class="sheet">
             <div class="grab"></div>
-            <div class="sheet-head"><b>NearDo</b><span>3 pending</span></div>
+            <div class="sheet-head"><b>NearDo</b><span data-i18n="mockPending">3 pending</span></div>
             <div class="task near">
               <div class="box"></div>
-              <div class="what"><b>Buy medicine</b><span>Apollo Pharmacy · 120 m away</span></div>
-              <span class="tag buy">To buy</span>
+              <div class="what"><b data-i18n="mockTask1">Buy medicine</b><span data-i18n="mockTask1Where">Apollo Pharmacy · 120 m away</span></div>
+              <span class="tag buy" data-i18n="mockBuy">To buy</span>
             </div>
             <div class="task">
               <div class="box"></div>
-              <div class="what"><b>Haircut</b><span>Style Salon · 1.8 km away</span></div>
-              <span class="tag">To do</span>
+              <div class="what"><b data-i18n="mockTask2">Haircut</b><span data-i18n="mockTask2Where">Style Salon · 1.8 km away</span></div>
+              <span class="tag" data-i18n="mockTodo">To do</span>
             </div>
             <div class="task">
               <div class="box"></div>
-              <div class="what"><b>Return library book</b><span>City Library · 3.4 km away</span></div>
-              <span class="tag">To do</span>
+              <div class="what"><b data-i18n="mockTask3">Return library book</b><span data-i18n="mockTask3Where">City Library · 3.4 km away</span></div>
+              <span class="tag" data-i18n="mockTodo">To do</span>
             </div>
           </div>
         </div>
@@ -267,16 +311,16 @@
 
     <section class="alt">
       <div class="wrap">
-        <h2>The list is at home. The shop is on your way.</h2>
-        <p class="section-lead">Most to-do apps remind you at a time. But you can only buy medicine at a medical shop, and you're rarely looking at your list when you walk past one.</p>
+        <h2 data-i18n="problemTitle">The list is at home. The shop is on your way.</h2>
+        <p class="section-lead" data-i18n="problemLead">Most to-do apps remind you at a time. But you can only buy medicine at a medical shop, and you're rarely looking at your list when you walk past one.</p>
         <div class="problem">
           <div class="card before">
-            <h3>Before</h3>
-            <p>You drive right past the pharmacy, get home, and only then remember the medicine. A time-based alarm went off hours ago, when you couldn't do anything about it.</p>
+            <h3 data-i18n="beforeTitle">Before</h3>
+            <p data-i18n="beforeBody">You drive right past the pharmacy, get home, and only then remember the medicine. A time-based alarm went off hours ago, when you couldn't do anything about it.</p>
           </div>
           <div class="card after">
-            <h3>With NearDo</h3>
-            <p>Your phone buzzes as you come near the pharmacy: “Buy medicine — you are near Apollo Pharmacy.” You stop, buy it, tick it off.</p>
+            <h3 data-i18n="afterTitle">With NearDo</h3>
+            <p data-i18n="afterBody">Your phone buzzes as you come near the pharmacy: “Buy medicine — you are near Apollo Pharmacy.” You stop, buy it, tick it off.</p>
           </div>
         </div>
       </div>
@@ -284,38 +328,38 @@
 
     <section id="features">
       <div class="wrap">
-        <h2>A simple list that knows where you are</h2>
-        <p class="section-lead">Quick to add, and quiet until it matters.</p>
+        <h2 data-i18n="featuresTitle">A simple list that knows where you are</h2>
+        <p class="section-lead" data-i18n="featuresLead">Quick to add, and quiet until it matters.</p>
         <div class="features">
           <div class="card">
             <div class="icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
-            <h3>Reminders near the place</h3>
-            <p>Get an alert when you come within 150 m, 300 m, 500 m or 1 km of the place. Tap it to open the task.</p>
+            <h3 data-i18n="f1Title">Reminders near the place</h3>
+            <p data-i18n="f1Body">Get an alert when you come within 150 m, 300 m, 500 m or 1 km of the place. Tap it to open the task.</p>
           </div>
           <div class="card">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-            <h3>More than one place</h3>
-            <p>Medicine is sold at several shops. Add each one, and NearDo reminds you at whichever you pass first.</p>
+            <h3 data-i18n="f2Title">More than one place</h3>
+            <p data-i18n="f2Body">Medicine is sold at several shops. Add each one, and NearDo reminds you at whichever you pass first.</p>
           </div>
           <div class="card">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-            <h3>Find the place on a map</h3>
-            <p>Search by name or address, tap a shop on the map, or move the map to the spot.</p>
+            <h3 data-i18n="f3Title">Find the place on a map</h3>
+            <p data-i18n="f3Body">Search by name or address, tap a shop on the map, or move the map to the spot.</p>
           </div>
           <div class="card">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
-            <h3>To do and to buy</h3>
-            <p>Sort your list into things to do and things to buy. Tasks without a place work like a normal to-do list.</p>
+            <h3 data-i18n="f4Title">To do and to buy</h3>
+            <p data-i18n="f4Body">Sort your list into things to do and things to buy. Tasks without a place work like a normal to-do list.</p>
           </div>
           <div class="card">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9 16.5 19 6.5"/><path d="M3 20h18"/></svg></div>
-            <h3>Works when the app is closed</h3>
-            <p>Reminders keep working after you close NearDo, and use GPS, so they work without mobile data or Wi-Fi.</p>
+            <h3 data-i18n="f5Title">Works when the app is closed</h3>
+            <p data-i18n="f5Body">Reminders keep working after you close NearDo, and use GPS, so they work without mobile data or Wi-Fi.</p>
           </div>
           <div class="card">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
-            <h3>Private by design</h3>
-            <p>Your tasks and your location stay on your phone. No account, no sign-up, no server tracking where you go.</p>
+            <h3 data-i18n="f6Title">Private by design</h3>
+            <p data-i18n="f6Body">Your tasks and your location stay on your phone. No account, no sign-up, no server tracking where you go.</p>
           </div>
         </div>
       </div>
@@ -323,20 +367,20 @@
 
     <section id="how" class="alt">
       <div class="wrap">
-        <h2>Ready in three steps</h2>
-        <p class="section-lead">The app walks you through it the first time you open it.</p>
+        <h2 data-i18n="howTitle">Ready in three steps</h2>
+        <p class="section-lead" data-i18n="howLead">The app walks you through it the first time you open it.</p>
         <div class="steps">
           <div class="card step">
-            <h3>Add what to do or buy</h3>
-            <p>Like “Buy medicine” or “Haircut”.</p>
+            <h3 data-i18n="s1Title">Add what to do or buy</h3>
+            <p data-i18n="s1Body">Like “Buy medicine” or “Haircut”.</p>
           </div>
           <div class="card step">
-            <h3>Pick the place</h3>
-            <p>The medical shop, the salon — any place on the map.</p>
+            <h3 data-i18n="s2Title">Pick the place</h3>
+            <p data-i18n="s2Body">The medical shop, the salon — any place on the map.</p>
           </div>
           <div class="card step">
-            <h3>Get reminded nearby</h3>
-            <p>When you come near the place, your phone alerts you. Even when the app is closed.</p>
+            <h3 data-i18n="s3Title">Get reminded nearby</h3>
+            <p data-i18n="s3Body">When you come near the place, your phone alerts you. Even when the app is closed.</p>
           </div>
         </div>
       </div>
@@ -345,56 +389,56 @@
     <section id="install">
       <div class="wrap install">
         <div>
-          <h2>Install on Android</h2>
-          <p class="section-lead">NearDo is downloaded directly from this site rather than the Play Store, so Android asks you to allow the install once.</p>
+          <h2 data-i18n="installTitle">Install on Android</h2>
+          <p class="section-lead" data-i18n="installLead">NearDo is downloaded directly from this site rather than the Play Store, so Android asks you to allow the install once.</p>
           <a class="btn btn-primary js-download" href="https://github.com/freddy-daniel/neardo-site/releases/latest/download/NearDo.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
-            Download NearDo.apk
+            <span data-i18n="downloadApk">Download NearDo.apk</span>
           </a>
           <p class="release js-release"></p>
         </div>
         <div>
           <ol class="howto">
-            <li><b>Download the app</b><span>Open this page on your Android phone and tap Download.</span></li>
-            <li><b>Open the file</b><span>When the download finishes, tap the notification or find NearDo.apk in your Downloads.</span></li>
-            <li><b>Allow the install</b><span>If Android says installs from this source aren't allowed, tap Settings, turn on “Allow from this source”, and go back.</span></li>
-            <li><b>Allow location “All the time” and notifications</b><span>NearDo explains each permission before asking. Then follow <b style="display:inline">Keep NearDo running</b> so your phone doesn't stop reminders to save battery.</span></li>
+            <li><b data-i18n="i1Title">Download the app</b><span data-i18n="i1Body">Open this page on your Android phone and tap Download.</span></li>
+            <li><b data-i18n="i2Title">Open the file</b><span data-i18n="i2Body">When the download finishes, tap the notification or find NearDo.apk in your Downloads.</span></li>
+            <li><b data-i18n="i3Title">Allow the install</b><span data-i18n="i3Body">If Android says installs from this source aren't allowed, tap Settings, turn on “Allow from this source”, and go back.</span></li>
+            <li><b data-i18n="i4Title">Allow location “All the time” and notifications</b><span data-i18n="i4Body">NearDo explains each permission before asking. Then follow <b style="display:inline">Keep NearDo running</b> so your phone doesn't stop reminders to save battery.</span></li>
           </ol>
-          <p class="note">To update, download and install the newest version the same way. Your tasks stay on the phone.</p>
+          <p class="note" data-i18n="updateNote">To update, download and install the newest version the same way. Your tasks stay on the phone.</p>
         </div>
       </div>
     </section>
 
     <section id="faq" class="alt">
       <div class="wrap">
-        <h2>Questions</h2>
+        <h2 data-i18n="faqTitle">Questions</h2>
         <details>
-          <summary>Is NearDo free?</summary>
-          <p>Yes. There's no account, subscription or in-app purchase.</p>
+          <summary data-i18n="q1">Is NearDo free?</summary>
+          <p data-i18n="a1">Yes. There's no account, subscription or in-app purchase.</p>
         </details>
         <details>
-          <summary>Is there an iPhone version?</summary>
-          <p>Not yet. NearDo is available for Android phones for now.</p>
+          <summary data-i18n="q2">Is there an iPhone version?</summary>
+          <p data-i18n="a2">Not yet. NearDo is available for Android phones for now.</p>
         </details>
         <details>
-          <summary>Why does it need location “All the time”?</summary>
-          <p>To notice that you're near a shop while your phone is in your pocket and NearDo is closed. With “Only while using the app”, NearDo can remind you only while it's open on screen.</p>
+          <summary data-i18n="q3">Why does it need location “All the time”?</summary>
+          <p data-i18n="a3">To notice that you're near a shop while your phone is in your pocket and NearDo is closed. With “Only while using the app”, NearDo can remind you only while it's open on screen.</p>
         </details>
         <details>
-          <summary>Where does my location go?</summary>
-          <p>Nowhere. NearDo compares your location with your places on the phone itself. It doesn't upload your location or your tasks to any NearDo server.</p>
+          <summary data-i18n="q4">Where does my location go?</summary>
+          <p data-i18n="a4">Nowhere. NearDo compares your location with your places on the phone itself. It doesn't upload your location or your tasks to any NearDo server.</p>
         </details>
         <details>
-          <summary>Why is there a “NearDo is watching your places” notification?</summary>
-          <p>While a task on your list has a place, Android needs that small notification to let NearDo keep checking your location in the background. It goes away by itself when no task has a place.</p>
+          <summary data-i18n="q5">Why is there a “NearDo is watching your places” notification?</summary>
+          <p data-i18n="a5">While a task on your list has a place, Android needs that small notification to let NearDo keep checking your location in the background. It goes away by itself when no task has a place.</p>
         </details>
         <details>
-          <summary>Does it drain the battery?</summary>
-          <p>NearDo checks your location only every couple of minutes, and more often only when you're within about 3 km of one of your places. When no task has a place, it doesn't check at all.</p>
+          <summary data-i18n="q6">Does it drain the battery?</summary>
+          <p data-i18n="a6">NearDo checks your location only every couple of minutes, and more often only when you're within about 3 km of one of your places. When no task has a place, it doesn't check at all.</p>
         </details>
         <details>
-          <summary>I didn't get a reminder. What should I check?</summary>
-          <ul>
+          <summary data-i18n="q7">I didn't get a reminder. What should I check?</summary>
+          <ul data-i18n="a7">
             <li>Location is set to “Allow all the time” and notifications are allowed for NearDo. The app shows a banner when something is missing.</li>
             <li>Your phone's location (GPS) is on.</li>
             <li>Battery saving isn't stopping NearDo. Open NearDo and follow <b>Keep NearDo running</b>. Phones from vivo, Xiaomi, Oppo, Realme, OnePlus, Samsung and Huawei have their own setting for this.</li>
@@ -402,28 +446,28 @@
           </ul>
         </details>
         <details>
-          <summary>Will it keep reminding me while I'm at the shop?</summary>
-          <p>No. You get one alert when you walk into the area, and at most one per task per hour.</p>
+          <summary data-i18n="q8">Will it keep reminding me while I'm at the shop?</summary>
+          <p data-i18n="a8">No. You get one alert when you walk into the area, and at most one per task per hour.</p>
         </details>
         <details>
-          <summary>Is NearDo available in Malayalam? / മലയാളത്തിൽ ലഭ്യമാണോ?</summary>
-          <p>Yes. NearDo asks for your language the first time you open it, and you can change it later with the Language button on the list. ആദ്യമായി തുറക്കുമ്പോൾ NearDo ഭാഷ ചോദിക്കും. പിന്നീട് ലിസ്റ്റിലെ ഭാഷ ബട്ടൺ വഴി മാറ്റാം.</p>
+          <summary data-i18n="q9">Is NearDo available in Malayalam?</summary>
+          <p data-i18n="a9">Yes. NearDo asks for your language the first time you open it, and you can change it later with the Language button on the list. To read this website in Malayalam, use the language button at the top.</p>
         </details>
         <details>
-          <summary>Why does Android warn me when installing?</summary>
-          <p>Android shows that message for any app that isn't installed from the Play Store. It's a one-time setting for the app you downloaded with, usually your browser.</p>
+          <summary data-i18n="q10">Why does Android warn me when installing?</summary>
+          <p data-i18n="a10">Android shows that message for any app that isn't installed from the Play Store. It's a one-time setting for the app you downloaded with, usually your browser.</p>
         </details>
       </div>
     </section>
 
     <section class="final">
       <div class="wrap">
-        <h2>Never walk past the shop again</h2>
-        <p class="section-lead" style="margin-left:auto;margin-right:auto">Free for Android. Takes a minute to set up.</p>
+        <h2 data-i18n="finalTitle">Never walk past the shop again</h2>
+        <p class="section-lead" style="margin-left:auto;margin-right:auto" data-i18n="finalLead">Free for Android. Takes a minute to set up.</p>
         <div class="cta">
           <a class="btn btn-primary js-download" href="https://github.com/freddy-daniel/neardo-site/releases/latest/download/NearDo.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
-            Download for Android
+            <span data-i18n="download">Download for Android</span>
           </a>
         </div>
       </div>
@@ -433,24 +477,215 @@
   <footer>
     <div class="wrap">
       <span>© <span id="year">2026</span> NearDo</span>
-      <a href="https://github.com/freddy-daniel/neardo-site/releases">All releases</a>
+      <a href="https://github.com/freddy-daniel/neardo-site/releases" data-i18n="allReleases">All releases</a>
     </div>
   </footer>
 
+  <!-- Asked once, on the first visit. Both languages are shown until one is picked. -->
+  <div class="lang-picker" id="lang-picker" role="dialog" aria-modal="true" aria-labelledby="lang-picker-title">
+    <div class="lang-card">
+      <img src="logo.svg" alt="">
+      <h2 id="lang-picker-title" lang="en">Choose your language</h2>
+      <p class="ml-title" lang="ml">ഭാഷ തിരഞ്ഞെടുക്കുക</p>
+      <div class="lang-options">
+        <button type="button" data-lang="en" lang="en">English</button>
+        <button type="button" data-lang="ml" lang="ml">മലയാളം</button>
+      </div>
+      <p class="hint"><span lang="en">You can change this later.</span><br><span lang="ml">ഇത് പിന്നീട് മാറ്റാം.</span></p>
+    </div>
+  </div>
+
   <script>
-    // Show the latest version and size next to the download buttons.
     (function () {
-      var repo = 'freddy-daniel/neardo-site';
+      var REPO = 'freddy-daniel/neardo-site';
+      var STORAGE_KEY = 'neardo-site-lang';
+
+      // English is the page's own text. Malayalam uses the app's wording (src/i18n/ml.ts).
+      // Place names stay in English, as names typed in the app are never translated.
+      var ML = {
+        pageTitle: 'NearDo – ശരിയായ സ്ഥലത്ത് ഓർമ്മിപ്പിക്കുന്ന ടു-ഡു ലിസ്റ്റ്',
+        pageDescription: 'ചെയ്യാനുള്ള കാര്യം ചെയ്യാൻ പറ്റുന്ന സ്ഥലത്തിന് അടുത്തെത്തുമ്പോൾ ഓർമ്മിപ്പിക്കുന്ന ടു-ഡു ലിസ്റ്റ്. Android-ന് സൗജന്യം.',
+        navFeatures: 'സവിശേഷതകൾ',
+        navHow: 'എങ്ങനെ പ്രവർത്തിക്കുന്നു',
+        navInstall: 'ഇൻസ്റ്റാൾ',
+        navFaq: 'ചോദ്യങ്ങൾ',
+        eyebrow: 'സ്ഥലം അറിയുന്ന ടു-ഡു ലിസ്റ്റ്',
+        h1: 'ശരിയായ സ്ഥലത്ത് എത്തുമ്പോൾ ചെയ്യാനുള്ളത് ഓർമ്മിപ്പിക്കും.',
+        lead: '“മരുന്ന് വാങ്ങണം” എന്ന് ചേർക്കുക, മെഡിക്കൽ ഷോപ്പ് തിരഞ്ഞെടുക്കുക. ആ കടയ്ക്ക് അടുത്തെത്തുമ്പോൾ NearDo നിങ്ങളെ അറിയിക്കും. വഴിയിൽ വാങ്ങാൻ മറന്നത് വീട്ടിലെത്തിയിട്ട് ഓർക്കേണ്ടി വരില്ല.',
+        download: 'Android-ൽ ഡൗൺലോഡ് ചെയ്യുക',
+        howToInstall: 'ഇൻസ്റ്റാൾ ചെയ്യുന്ന വിധം',
+        free: 'സൗജന്യം · അക്കൗണ്ട് വേണ്ട',
+        phoneAria: 'NearDo ഓർമ്മിപ്പിക്കുന്നു: നിങ്ങൾ Apollo Pharmacy എന്ന സ്ഥലത്തിന് അടുത്തെത്തി, മരുന്ന് വാങ്ങണം',
+        mockNow: 'NearDo · ഇപ്പോൾ',
+        mockNotifTitle: '🛒 മരുന്ന് വാങ്ങണം',
+        mockNotifBody: 'നിങ്ങൾ “Apollo Pharmacy” എന്ന സ്ഥലത്തിന് അടുത്തെത്തി (300 മീ. ദൂരത്തിൽ).',
+        mockPending: '3 എണ്ണം ബാക്കി',
+        mockTask1: 'മരുന്ന് വാങ്ങണം',
+        mockTask1Where: 'Apollo Pharmacy · 120 മീ. അകലെ',
+        mockTask2: 'മുടി വെട്ടണം',
+        mockTask2Where: 'Style Salon · 1.8 കി.മീ. അകലെ',
+        mockTask3: 'ലൈബ്രറി പുസ്തകം തിരികെ നൽകണം',
+        mockTask3Where: 'City Library · 3.4 കി.മീ. അകലെ',
+        mockBuy: 'വാങ്ങാൻ',
+        mockTodo: 'ചെയ്യാൻ',
+        problemTitle: 'ലിസ്റ്റ് വീട്ടിൽ. കട വഴിയിൽ.',
+        problemLead: 'മിക്ക ടു-ഡു ആപ്പുകളും ഒരു നിശ്ചിത സമയത്താണ് ഓർമ്മിപ്പിക്കുന്നത്. പക്ഷേ മരുന്ന് വാങ്ങാൻ പറ്റുന്നത് മെഡിക്കൽ ഷോപ്പിലാണ്, ആ കടയുടെ മുന്നിലൂടെ പോകുമ്പോൾ നമ്മൾ ലിസ്റ്റ് നോക്കാറുമില്ല.',
+        beforeTitle: 'ഇതുവരെ',
+        beforeBody: 'ഫാർമസിയുടെ മുന്നിലൂടെ പോയി വീട്ടിലെത്തിയിട്ടാണ് മരുന്നിന്റെ കാര്യം ഓർക്കുന്നത്. സമയം വെച്ച അലാറം മണിക്കൂറുകൾക്ക് മുമ്പേ അടിച്ചു, അപ്പോൾ ഒന്നും ചെയ്യാൻ പറ്റുമായിരുന്നില്ല.',
+        afterTitle: 'NearDo ഉണ്ടെങ്കിൽ',
+        afterBody: 'ഫാർമസിക്ക് അടുത്തെത്തുമ്പോൾ ഫോൺ അറിയിക്കും: “മരുന്ന് വാങ്ങണം — നിങ്ങൾ “Apollo Pharmacy” എന്ന സ്ഥലത്തിന് അടുത്തെത്തി.” നിർത്തുക, വാങ്ങുക, ടിക്ക് ചെയ്യുക.',
+        featuresTitle: 'നിങ്ങൾ എവിടെയാണെന്ന് അറിയുന്ന ലളിതമായ ലിസ്റ്റ്',
+        featuresLead: 'ചേർക്കാൻ എളുപ്പം. ആവശ്യമുള്ളപ്പോൾ മാത്രം അറിയിക്കും.',
+        f1Title: 'സ്ഥലത്തിന് അടുത്തെത്തുമ്പോൾ ഓർമ്മപ്പെടുത്തൽ',
+        f1Body: 'സ്ഥലത്തിന്റെ 150 മീ., 300 മീ., 500 മീ. അല്ലെങ്കിൽ 1 കി.മീ. ദൂരത്തിനുള്ളിൽ എത്തുമ്പോൾ അറിയിപ്പ് വരും. അതിൽ ടാപ്പ് ചെയ്താൽ ആ കാര്യം തുറക്കും.',
+        f2Title: 'ഒന്നിലധികം സ്ഥലങ്ങൾ',
+        f2Body: 'മരുന്ന് പല കടകളിലും കിട്ടും. ഓരോ കടയും ചേർക്കുക; ആദ്യം ഏത് കടയുടെ അടുത്തെത്തുന്നോ അവിടെ NearDo ഓർമ്മിപ്പിക്കും.',
+        f3Title: 'മാപ്പിൽ സ്ഥലം കണ്ടെത്താം',
+        f3Body: 'പേരോ വിലാസമോ തിരയുക, മാപ്പിലെ കടയിൽ ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ മാപ്പ് നീക്കി സ്ഥലം കണ്ടെത്തുക.',
+        f4Title: 'ചെയ്യാനുള്ളതും വാങ്ങാനുള്ളതും',
+        f4Body: 'ലിസ്റ്റിനെ ചെയ്യാനുള്ളവയും വാങ്ങാനുള്ളവയുമായി തിരിക്കാം. സ്ഥലമില്ലാത്ത കാര്യങ്ങൾ സാധാരണ ടു-ഡു ലിസ്റ്റ് പോലെ പ്രവർത്തിക്കും.',
+        f5Title: 'ആപ്പ് അടച്ചാലും പ്രവർത്തിക്കും',
+        f5Body: 'NearDo അടച്ചതിനു ശേഷവും ഓർമ്മപ്പെടുത്തലുകൾ പ്രവർത്തിക്കും. GPS ഉപയോഗിക്കുന്നതിനാൽ മൊബൈൽ ഡാറ്റയോ Wi-Fi-യോ ഇല്ലാതെയും പ്രവർത്തിക്കും.',
+        f6Title: 'സ്വകാര്യത ഉറപ്പ്',
+        f6Body: 'നിങ്ങളുടെ ലിസ്റ്റും ലൊക്കേഷനും നിങ്ങളുടെ ഫോണിൽ മാത്രം. അക്കൗണ്ടോ സൈൻ-അപ്പോ വേണ്ട. നിങ്ങൾ എവിടെ പോകുന്നു എന്ന് ഒരു സെർവറും സൂക്ഷിക്കുന്നില്ല.',
+        howTitle: 'മൂന്ന് ഘട്ടങ്ങളിൽ തയ്യാർ',
+        howLead: 'ആദ്യമായി തുറക്കുമ്പോൾ ആപ്പ് തന്നെ ഓരോ ഘട്ടവും കാണിച്ചുതരും.',
+        s1Title: 'ചെയ്യാനുള്ളതും വാങ്ങാനുള്ളതും ചേർക്കുക',
+        s1Body: '“മരുന്ന് വാങ്ങണം”, “മുടി വെട്ടണം” പോലെ.',
+        s2Title: 'സ്ഥലം തിരഞ്ഞെടുക്കുക',
+        s2Body: 'മെഡിക്കൽ ഷോപ്പ്, സലൂൺ — മാപ്പിലെ ഏത് സ്ഥലവും.',
+        s3Title: 'അടുത്തെത്തുമ്പോൾ ഓർമ്മിപ്പിക്കും',
+        s3Body: 'ആ സ്ഥലത്തിന് അടുത്തെത്തുമ്പോൾ ഫോൺ നിങ്ങളെ അറിയിക്കും. ആപ്പ് അടച്ചിരുന്നാലും.',
+        installTitle: 'Android-ൽ ഇൻസ്റ്റാൾ ചെയ്യാം',
+        installLead: 'NearDo Play Store-ൽ നിന്നല്ല, ഈ സൈറ്റിൽ നിന്നാണ് ഡൗൺലോഡ് ചെയ്യുന്നത്. അതിനാൽ ഇൻസ്റ്റാൾ ചെയ്യാൻ Android ഒരിക്കൽ അനുമതി ചോദിക്കും.',
+        downloadApk: 'NearDo.apk ഡൗൺലോഡ് ചെയ്യുക',
+        i1Title: 'ആപ്പ് ഡൗൺലോഡ് ചെയ്യുക',
+        i1Body: 'ഈ പേജ് Android ഫോണിൽ തുറന്ന് ഡൗൺലോഡ് ബട്ടണിൽ ടാപ്പ് ചെയ്യുക.',
+        i2Title: 'ഫയൽ തുറക്കുക',
+        i2Body: 'ഡൗൺലോഡ് പൂർത്തിയാകുമ്പോൾ നോട്ടിഫിക്കേഷനിൽ ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ Downloads-ൽ NearDo.apk കണ്ടെത്തുക.',
+        i3Title: 'ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുക',
+        i3Body: 'ഈ ഉറവിടത്തിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവാദമില്ലെന്ന് Android പറഞ്ഞാൽ, Settings ടാപ്പ് ചെയ്ത് “Allow from this source” ഓൺ ചെയ്ത് തിരികെ വരിക.',
+        i4Title: 'ലൊക്കേഷൻ “എല്ലായ്‌പ്പോഴും”, നോട്ടിഫിക്കേഷൻ എന്നിവ അനുവദിക്കുക',
+        i4Body: 'ഓരോ അനുമതിയും ചോദിക്കുന്നതിന് മുമ്പ് NearDo കാരണം വിശദീകരിക്കും. ബാറ്ററി ലാഭിക്കാനായി ഫോൺ ഓർമ്മപ്പെടുത്തലുകൾ നിർത്താതിരിക്കാൻ, തുടർന്ന് <b style="display:inline">NearDo നിർത്താതിരിക്കാൻ</b> എന്ന ഭാഗത്തെ നിർദ്ദേശങ്ങൾ ചെയ്യുക.',
+        updateNote: 'പുതിയ പതിപ്പിലേക്ക് മാറാൻ, ഏറ്റവും പുതിയത് ഇതേ രീതിയിൽ ഡൗൺലോഡ് ചെയ്ത് ഇൻസ്റ്റാൾ ചെയ്യുക. നിങ്ങളുടെ ലിസ്റ്റ് ഫോണിൽ തന്നെ ഉണ്ടാകും.',
+        faqTitle: 'ചോദ്യങ്ങൾ',
+        q1: 'NearDo സൗജന്യമാണോ?',
+        a1: 'അതെ. അക്കൗണ്ടോ സബ്സ്ക്രിപ്ഷനോ ആപ്പിനുള്ളിലെ വാങ്ങലുകളോ ഇല്ല.',
+        q2: 'iPhone പതിപ്പ് ഉണ്ടോ?',
+        a2: 'ഇപ്പോൾ ഇല്ല. നിലവിൽ Android ഫോണുകൾക്ക് മാത്രമാണ് NearDo.',
+        q3: 'ലൊക്കേഷൻ “എല്ലായ്‌പ്പോഴും” അനുവദിക്കുന്നത് എന്തിനാണ്?',
+        a3: 'ഫോൺ പോക്കറ്റിലും NearDo അടച്ചും ഇരിക്കുമ്പോൾ നിങ്ങൾ ഒരു കടയ്ക്ക് അടുത്തെത്തിയെന്ന് അറിയാൻ. “ആപ്പ് ഉപയോഗിക്കുമ്പോൾ മാത്രം” എന്ന് കൊടുത്താൽ, NearDo സ്ക്രീനിൽ തുറന്നിരിക്കുമ്പോൾ മാത്രമേ ഓർമ്മിപ്പിക്കാനാകൂ.',
+        q4: 'എന്റെ ലൊക്കേഷൻ എവിടേക്കാണ് പോകുന്നത്?',
+        a4: 'എവിടേക്കും പോകുന്നില്ല. നിങ്ങളുടെ ലൊക്കേഷനും സ്ഥലങ്ങളും NearDo ഫോണിനുള്ളിൽ തന്നെയാണ് താരതമ്യം ചെയ്യുന്നത്. ലൊക്കേഷനോ ലിസ്റ്റോ ഒരു NearDo സെർവറിലേക്കും അയയ്ക്കുന്നില്ല.',
+        q5: '“NearDo നിങ്ങളുടെ സ്ഥലങ്ങൾ ശ്രദ്ധിക്കുന്നു” എന്ന നോട്ടിഫിക്കേഷൻ എന്തിനാണ്?',
+        a5: 'ലിസ്റ്റിലെ ഏതെങ്കിലും കാര്യത്തിന് സ്ഥലമുണ്ടെങ്കിൽ, പശ്ചാത്തലത്തിൽ ലൊക്കേഷൻ നോക്കിക്കൊണ്ടിരിക്കാൻ Android-ന് ആ ചെറിയ നോട്ടിഫിക്കേഷൻ വേണം. ഒരു കാര്യത്തിനും സ്ഥലമില്ലാത്തപ്പോൾ അത് തനിയെ മാറും.',
+        q6: 'ബാറ്ററി പെട്ടെന്ന് തീരുമോ?',
+        a6: 'NearDo രണ്ട് മിനിറ്റിൽ ഒരിക്കലാണ് ലൊക്കേഷൻ നോക്കുന്നത്. നിങ്ങളുടെ ഏതെങ്കിലും സ്ഥലത്തിന്റെ ഏകദേശം 3 കി.മീ. ഉള്ളിൽ എത്തുമ്പോൾ മാത്രം കൂടുതൽ തവണ നോക്കും. ഒരു കാര്യത്തിനും സ്ഥലമില്ലെങ്കിൽ ഒട്ടും നോക്കില്ല.',
+        q7: 'ഓർമ്മപ്പെടുത്തൽ വന്നില്ല. എന്തൊക്കെ നോക്കണം?',
+        a7: '<li>NearDo-യ്ക്ക് ലൊക്കേഷൻ “എല്ലായ്‌പ്പോഴും അനുവദിക്കുക” ആണെന്നും നോട്ടിഫിക്കേഷൻ അനുവദിച്ചിട്ടുണ്ടെന്നും. എന്തെങ്കിലും കുറവുണ്ടെങ്കിൽ ആപ്പിൽ ഒരു ബാനർ കാണിക്കും.</li>' +
+            '<li>ഫോണിലെ ലൊക്കേഷൻ (GPS) ഓണാണെന്ന്.</li>' +
+            '<li>ബാറ്ററി ലാഭിക്കൽ NearDo-യെ നിർത്തുന്നില്ലെന്ന്. NearDo തുറന്ന് <b>NearDo നിർത്താതിരിക്കാൻ</b> എന്നതിലെ നിർദ്ദേശങ്ങൾ ചെയ്യുക. vivo, Xiaomi, Oppo, Realme, OnePlus, Samsung, Huawei ഫോണുകളിൽ ഇതിനായി പ്രത്യേക ക്രമീകരണമുണ്ട്.</li>' +
+            '<li>ആപ്പ് ക്രമീകരണത്തിൽ നിന്ന് NearDo “Force stop” ചെയ്യരുത്: വീണ്ടും തുറക്കുന്നതുവരെ ഓർമ്മപ്പെടുത്തലുകൾ നിൽക്കും.</li>',
+        q8: 'കടയിൽ നിൽക്കുമ്പോൾ വീണ്ടും വീണ്ടും ഓർമ്മിപ്പിക്കുമോ?',
+        a8: 'ഇല്ല. ആ സ്ഥലത്തേക്ക് എത്തുമ്പോൾ ഒരു തവണ മാത്രം അറിയിക്കും. ഒരു കാര്യത്തിന് മണിക്കൂറിൽ പരമാവധി ഒരു തവണ.',
+        q9: 'NearDo മലയാളത്തിൽ ലഭ്യമാണോ?',
+        a9: 'അതെ. ആദ്യമായി തുറക്കുമ്പോൾ NearDo ഭാഷ ചോദിക്കും. പിന്നീട് ലിസ്റ്റിലെ “ഭാഷ” ബട്ടൺ വഴി മാറ്റാം. ഈ വെബ്സൈറ്റിന്റെ ഭാഷ മുകളിലെ ബട്ടൺ വഴി മാറ്റാം.',
+        q10: 'ഇൻസ്റ്റാൾ ചെയ്യുമ്പോൾ Android മുന്നറിയിപ്പ് കാണിക്കുന്നത് എന്തുകൊണ്ട്?',
+        a10: 'Play Store-ൽ നിന്നല്ലാതെ ഇൻസ്റ്റാൾ ചെയ്യുന്ന ഏത് ആപ്പിനും Android ആ സന്ദേശം കാണിക്കും. ഡൗൺലോഡ് ചെയ്ത ആപ്പിന് (സാധാരണ നിങ്ങളുടെ ബ്രൗസർ) ഒരിക്കൽ മാത്രം നൽകേണ്ട അനുമതിയാണ് അത്.',
+        finalTitle: 'ഇനി കടയുടെ മുന്നിലൂടെ മറന്നുപോകില്ല',
+        finalLead: 'Android-ന് സൗജന്യം. ഒരു മിനിറ്റിൽ തയ്യാറാക്കാം.',
+        allReleases: 'എല്ലാ പതിപ്പുകളും'
+      };
+
+      var textEls = document.querySelectorAll('[data-i18n]');
+      var ariaEls = document.querySelectorAll('[data-i18n-aria]');
+      var metaDesc = document.querySelector('meta[name="description"]');
+      var EN = { pageTitle: document.title, pageDescription: metaDesc.content };
+      textEls.forEach(function (el) { EN[el.dataset.i18n] = el.innerHTML; });
+      ariaEls.forEach(function (el) { EN[el.dataset.i18nAria] = el.getAttribute('aria-label'); });
+
+      var lang = 'en';
+      var release = null;
+
+      function storedLang() {
+        try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+      }
+      function storeLang(l) {
+        try { localStorage.setItem(STORAGE_KEY, l); } catch (e) {}
+      }
+
+      function releaseText() {
+        if (!release) return null;
+        var date = new Date(release.date).toLocaleDateString(lang === 'ml' ? 'ml-IN' : undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+        return (lang === 'ml' ? 'പതിപ്പ് ' : 'Version ') + release.version + ' · ' + release.size + ' · ' + date;
+      }
+
+      function apply(l) {
+        lang = l === 'ml' ? 'ml' : 'en';
+        var dict = lang === 'ml' ? ML : EN;
+        document.documentElement.lang = lang;
+        document.title = dict.pageTitle;
+        metaDesc.content = dict.pageDescription;
+        textEls.forEach(function (el) {
+          var key = el.dataset.i18n;
+          el.innerHTML = dict[key] != null ? dict[key] : EN[key];
+        });
+        ariaEls.forEach(function (el) {
+          var key = el.dataset.i18nAria;
+          el.setAttribute('aria-label', dict[key] != null ? dict[key] : EN[key]);
+        });
+        var text = releaseText();
+        if (text) document.querySelectorAll('.js-release').forEach(function (el) { el.textContent = text; });
+        // The button offers the other language, written in that language.
+        document.getElementById('lang-toggle-label').textContent = lang === 'ml' ? 'English' : 'മലയാളം';
+      }
+
+      function choose(l) {
+        storeLang(l);
+        apply(l);
+      }
+
+      // ?lang=ml or ?lang=en in a shared link picks the language without asking.
+      var fromUrl = new URLSearchParams(location.search).get('lang');
+      var initial = fromUrl === 'ml' || fromUrl === 'en' ? fromUrl : storedLang();
+      var picker = document.getElementById('lang-picker');
+
+      if (initial === 'ml' || initial === 'en') {
+        if (fromUrl) storeLang(initial);
+        apply(initial);
+      } else {
+        picker.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        picker.querySelector('button').focus();
+      }
+
+      picker.querySelectorAll('button[data-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          choose(btn.dataset.lang);
+          picker.classList.remove('open');
+          document.body.style.overflow = '';
+          document.getElementById('lang-toggle').focus();
+        });
+      });
+
+      document.getElementById('lang-toggle').addEventListener('click', function () {
+        choose(lang === 'ml' ? 'en' : 'ml');
+      });
+
+      // Show the latest version and size next to the download buttons.
       document.getElementById('year').textContent = new Date().getFullYear();
-      fetch('https://api.github.com/repos/' + repo + '/releases/latest')
+      fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (release) {
-          if (!release) return;
-          var apk = (release.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+        .then(function (data) {
+          if (!data) return;
+          var apk = (data.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
           if (!apk) return;
-          var size = (apk.size / 1048576).toFixed(0) + ' MB';
-          var date = new Date(release.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-          var text = 'Version ' + release.tag_name.replace(/^v/, '') + ' · ' + size + ' · ' + date;
+          release = {
+            version: data.tag_name.replace(/^v/, ''),
+            size: (apk.size / 1048576).toFixed(0) + ' MB',
+            date: data.published_at
+          };
+          var text = releaseText();
           document.querySelectorAll('.js-release').forEach(function (el) { el.textContent = text; });
           document.querySelectorAll('.js-download').forEach(function (el) { el.href = apk.browser_download_url; });
         })
