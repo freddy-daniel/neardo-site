@@ -402,7 +402,7 @@
             <li><b data-i18n="i1Title">Download the app</b><span data-i18n="i1Body">Open this page on your Android phone and tap Download.</span></li>
             <li><b data-i18n="i2Title">Open the file</b><span data-i18n="i2Body">When the download finishes, tap the notification or find NearDo.apk in your Downloads.</span></li>
             <li><b data-i18n="i3Title">Allow the install</b><span data-i18n="i3Body">If Android says installs from this source aren't allowed, tap Settings, turn on “Allow from this source”, and go back.</span></li>
-            <li><b data-i18n="i4Title">Allow location “All the time” and notifications</b><span data-i18n="i4Body">NearDo explains each permission before asking. Then follow <b style="display:inline">Keep NearDo running</b> so your phone doesn't stop reminders to save battery.</span></li>
+            <li><b data-i18n="i4Title">Allow location “All the time” and notifications</b><span data-i18n="i4Body">NearDo shows a setup screen that explains each one in simple words. It also asks you to let NearDo run in the background, so your phone doesn't stop reminders to save battery. NearDo works only after everything on that screen is allowed.</span></li>
           </ol>
           <p class="note" data-i18n="updateNote">To update, download and install the newest version the same way. Your tasks stay on the phone.</p>
         </div>
@@ -434,7 +434,7 @@
         </details>
         <details>
           <summary data-i18n="q6">Does it drain the battery?</summary>
-          <p data-i18n="a6">NearDo checks your location only every couple of minutes, and more often only when you're within about 3 km of one of your places. When no task has a place, it doesn't check at all.</p>
+          <p data-i18n="a6">NearDo checks your location every 3 minutes. It checks more often only when you're moving and within about 3 km of one of your places. If you stay still near a place, for example at home, it goes back to every 3 minutes. When no task has a place, it doesn't check at all.</p>
         </details>
         <details>
           <summary data-i18n="q7">I didn't get a reminder. What should I check?</summary>
@@ -566,7 +566,7 @@
         i3Title: 'ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവദിക്കുക',
         i3Body: 'ഈ ഉറവിടത്തിൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുവാദമില്ലെന്ന് Android പറഞ്ഞാൽ, Settings ടാപ്പ് ചെയ്ത് “Allow from this source” ഓൺ ചെയ്ത് തിരികെ വരിക.',
         i4Title: 'ലൊക്കേഷൻ “എല്ലായ്‌പ്പോഴും”, നോട്ടിഫിക്കേഷൻ എന്നിവ അനുവദിക്കുക',
-        i4Body: 'ഓരോ അനുമതിയും ചോദിക്കുന്നതിന് മുമ്പ് NearDo കാരണം വിശദീകരിക്കും. ബാറ്ററി ലാഭിക്കാനായി ഫോൺ ഓർമ്മപ്പെടുത്തലുകൾ നിർത്താതിരിക്കാൻ, തുടർന്ന് <b style="display:inline">NearDo നിർത്താതിരിക്കാൻ</b> എന്ന ഭാഗത്തെ നിർദ്ദേശങ്ങൾ ചെയ്യുക.',
+        i4Body: 'ഓരോ അനുമതിയും എന്തിനാണെന്ന് ലളിതമായ വാക്കുകളിൽ പറയുന്ന ഒരു സ്ക്രീൻ NearDo കാണിക്കും. ബാറ്ററി ലാഭിക്കാനായി ഫോൺ ഓർമ്മപ്പെടുത്തലുകൾ നിർത്താതിരിക്കാൻ, NearDo-യെ പശ്ചാത്തലത്തിൽ പ്രവർത്തിക്കാൻ അനുവദിക്കാനും അത് ആവശ്യപ്പെടും. ആ സ്ക്രീനിലെ എല്ലാം അനുവദിച്ചാലേ NearDo പ്രവർത്തിക്കൂ.',
         updateNote: 'പുതിയ പതിപ്പിലേക്ക് മാറാൻ, ഏറ്റവും പുതിയത് ഇതേ രീതിയിൽ ഡൗൺലോഡ് ചെയ്ത് ഇൻസ്റ്റാൾ ചെയ്യുക. നിങ്ങളുടെ ലിസ്റ്റ് ഫോണിൽ തന്നെ ഉണ്ടാകും.',
         faqTitle: 'ചോദ്യങ്ങൾ',
         q1: 'NearDo സൗജന്യമാണോ?',
@@ -580,7 +580,7 @@
         q5: '“NearDo നിങ്ങളുടെ സ്ഥലങ്ങൾ ശ്രദ്ധിക്കുന്നു” എന്ന നോട്ടിഫിക്കേഷൻ എന്തിനാണ്?',
         a5: 'ലിസ്റ്റിലെ ഏതെങ്കിലും കാര്യത്തിന് സ്ഥലമുണ്ടെങ്കിൽ, പശ്ചാത്തലത്തിൽ ലൊക്കേഷൻ നോക്കിക്കൊണ്ടിരിക്കാൻ Android-ന് ആ ചെറിയ നോട്ടിഫിക്കേഷൻ വേണം. ഒരു കാര്യത്തിനും സ്ഥലമില്ലാത്തപ്പോൾ അത് തനിയെ മാറും.',
         q6: 'ബാറ്ററി പെട്ടെന്ന് തീരുമോ?',
-        a6: 'NearDo രണ്ട് മിനിറ്റിൽ ഒരിക്കലാണ് ലൊക്കേഷൻ നോക്കുന്നത്. നിങ്ങളുടെ ഏതെങ്കിലും സ്ഥലത്തിന്റെ ഏകദേശം 3 കി.മീ. ഉള്ളിൽ എത്തുമ്പോൾ മാത്രം കൂടുതൽ തവണ നോക്കും. ഒരു കാര്യത്തിനും സ്ഥലമില്ലെങ്കിൽ ഒട്ടും നോക്കില്ല.',
+        a6: 'NearDo മൂന്ന് മിനിറ്റിൽ ഒരിക്കലാണ് ലൊക്കേഷൻ നോക്കുന്നത്. നിങ്ങൾ യാത്ര ചെയ്യുമ്പോൾ, ഏതെങ്കിലും സ്ഥലത്തിന്റെ ഏകദേശം 3 കി.മീ. ഉള്ളിൽ എത്തിയാൽ മാത്രം കൂടുതൽ തവണ നോക്കും. ഒരു സ്ഥലത്തിന് അടുത്ത് അനങ്ങാതെ ഇരിക്കുമ്പോൾ (ഉദാഹരണത്തിന് വീട്ടിൽ) വീണ്ടും മൂന്ന് മിനിറ്റിൽ ഒരിക്കലാകും. ഒരു കാര്യത്തിനും സ്ഥലമില്ലെങ്കിൽ ഒട്ടും നോക്കില്ല.',
         q7: 'ഓർമ്മപ്പെടുത്തൽ വന്നില്ല. എന്തൊക്കെ നോക്കണം?',
         a7: '<li>NearDo-യ്ക്ക് ലൊക്കേഷൻ “എല്ലായ്‌പ്പോഴും അനുവദിക്കുക” ആണെന്നും നോട്ടിഫിക്കേഷൻ അനുവദിച്ചിട്ടുണ്ടെന്നും. എന്തെങ്കിലും കുറവുണ്ടെങ്കിൽ ആപ്പിൽ ഒരു ബാനർ കാണിക്കും.</li>' +
             '<li>ഫോണിലെ ലൊക്കേഷൻ (GPS) ഓണാണെന്ന്.</li>' +
