@@ -1,19 +1,19 @@
-# NearDo website
+# Orma website (formerly NearDo)
 
-Landing page and Android downloads for NearDo, a to-do list that reminds you when you are near the place where you can do the task.
+Landing page and Android downloads for Orma (ഓർമ), a to-do list that reminds you when you are near the place where you can do the task.
 
 - Website, at two addresses with the same content:
   - https://neardo-app.pages.dev (Cloudflare Pages, project `neardo-app`)
   - https://freddydaniel.me/neardo-site (GitHub Pages, from this repo's `main` branch; updates on every push)
-- Downloads: each version's `NearDo.apk` is attached to a [GitHub Release](../../releases). The site's download buttons always point to the latest release.
+- Downloads: each version's `Orma.apk` is attached (from 0.7.0; earlier versions used `NearDo.apk`, which is still attached as a copy so old links keep working) to a [GitHub Release](../../releases). The site's download buttons always point to the latest release.
 
 ## Publishing a new version
 
 1. Build the APK: `npx eas-cli@latest build -p android --profile preview` (in the app repo).
-2. Create a release here with the APK named exactly `NearDo.apk`:
+2. Create a release here with the APK named exactly `Orma.apk`, plus a copy named `NearDo.apk` for old links:
 
    ```bash
-   gh release create v0.1.1 NearDo.apk --repo freddy-daniel/neardo-site --title "NearDo 0.1.1" --notes "What changed"
+   gh release create v0.7.1 Orma.apk NearDo.apk --repo freddy-daniel/neardo-site --title "Orma 0.7.1" --notes "What changed"
    ```
 
 ## Updating the website
