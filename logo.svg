@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NearDo">
+  <rect width="64" height="64" rx="16" fill="#1F5FD1"/>
+  <circle cx="32" cy="27" r="20" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.5"/>
+  <path d="M32 9c-8.3 0-15 6.5-15 14.6C17 34.8 32 50 32 50s15-15.2 15-26.4C47 15.5 40.3 9 32 9z" fill="#fff"/>
+  <path d="M25.5 24.2l4.6 4.6 8.6-9" fill="none" stroke="#16884A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="53" rx="8" ry="2.4" fill="#fff" fill-opacity=".45"/>
+</svg>
