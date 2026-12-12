@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NearDo">
-  <rect width="64" height="64" rx="16" fill="#1F5FD1"/>
-  <circle cx="32" cy="27" r="20" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.5"/>
-  <path d="M32 9c-8.3 0-15 6.5-15 14.6C17 34.8 32 50 32 50s15-15.2 15-26.4C47 15.5 40.3 9 32 9z" fill="#fff"/>
-  <path d="M25.5 24.2l4.6 4.6 8.6-9" fill="none" stroke="#16884A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <ellipse cx="32" cy="53" rx="8" ry="2.4" fill="#fff" fill-opacity=".45"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="NearDo">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F0"/><stop offset="1" stop-color="#1A4FB8"/></linearGradient></defs>
+  <rect width="1024" height="1024" rx="256" fill="url(#g)"/>
+  <g transform="translate(512 512) scale(0.86) translate(-512 -512)"><path d="M512 870 L321.4 581.8 A250 250 0 1 1 702.6 581.8 Z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"/><g transform="translate(512 422) scale(1.12) translate(-512 -430)" fill="none" stroke="#1F5FD1" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><g><path d="M500 300 C470 282 430 286 412 312 C378 312 352 342 358 376 C330 394 324 436 346 462 C336 494 356 528 390 536 C402 566 440 578 468 564 C482 576 496 576 500 566 Z"/><path d="M412 312 C424 330 446 336 466 330"/><path d="M358 376 C384 380 404 398 404 420"/><path d="M346 462 C368 466 392 456 404 440"/><path d="M390 536 C400 510 428 496 452 502"/><path d="M500 420 C476 418 456 432 452 456"/></g><g transform="translate(1024 0) scale(-1 1)"><path d="M500 300 C470 282 430 286 412 312 C378 312 352 342 358 376 C330 394 324 436 346 462 C336 494 356 528 390 536 C402 566 440 578 468 564 C482 576 496 576 500 566 Z"/><path d="M412 312 C424 330 446 336 466 330"/><path d="M358 376 C384 380 404 398 404 420"/><path d="M346 462 C368 466 392 456 404 440"/><path d="M390 536 C400 510 428 496 452 502"/><path d="M500 420 C476 418 456 432 452 456"/></g></g></g>
 </svg>
